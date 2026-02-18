@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background: #f7f7f7; }
+.container { max-width: 400px; margin: 40px auto; background: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 2px 8px #0001; text-align: center; }
+h1, h2 { color: #333; }
+input[type="text"] { padding: 0.5em; width: 80%; margin-bottom: 1em; }
+button { padding: 0.7em 2em; font-size: 1.2em; background: #ffb300; border: none; border-radius: 5px; cursor: pointer; margin: 0.5em; }
+button:hover { background: #ffa000; }
+#buzzed { color: green; font-weight: bold; margin-top: 1em; }
+#buzz-list { text-align: left; margin-top: 1em; }

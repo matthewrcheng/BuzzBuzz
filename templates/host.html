@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BuzzBuzz - Host</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Host Panel</h1>
+        <button id="start">Start New Round</button>
+        <button id="end">End Round</button>
+        <h2>Buzz Order</h2>
+        <ol id="buzz-list">
+            {% for buzz in buzzes %}
+            <li><b>{{ buzz.username }}</b> - {{ buzz.timestamp }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+    <script>
+        const socket = io();
+        const startBtn = document.getElementById('start');
+        const endBtn = document.getElementById('end');
+        const buzzList = document.getElementById('buzz-list');
+
+        startBtn.onclick = function() {
+            socket.emit('start_round');
+            buzzList.innerHTML = '';
+        };
+        endBtn.onclick = function() {
+            socket.emit('end_round');
+        };
+        socket.on('buzz_update', data => {
+            buzzList.innerHTML = '';
+            data.buzzes.forEach(buzz => {
+                const li = document.createElement('li');
+                li.innerHTML = `<b>${buzz.username}</b> - ${buzz.timestamp}`;
+                buzzList.appendChild(li);
+            });
+        });
+        socket.on('round_started', () => {
+            buzzList.innerHTML = '';
+        });
+    </script>
+</body>
+</html>

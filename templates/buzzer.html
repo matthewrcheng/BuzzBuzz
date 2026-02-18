@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BuzzBuzz - Buzzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ username }}!</h2>
+        <div id="waiting">Waiting for the host to start a round...</div>
+        <button id="buzzer" style="display:none;">BUZZ!</button>
+        <div id="buzzed" style="display:none;">You buzzed in!</div>
+    </div>
+    <script>
+        const socket = io();
+        const buzzerBtn = document.getElementById('buzzer');
+        const waitingDiv = document.getElementById('waiting');
+        const buzzedDiv = document.getElementById('buzzed');
+        let hasBuzzed = false;
+
+        socket.on('round_started', () => {
+            hasBuzzed = false;
+            buzzerBtn.style.display = '';
+            waitingDiv.style.display = 'none';
+            buzzedDiv.style.display = 'none';
+        });
+        socket.on('round_ended', () => {
+            buzzerBtn.style.display = 'none';
+            waitingDiv.style.display = '';
+        });
+        socket.on('round_status', data => {
+            if (data.active) {
+                waitingDiv.style.display = 'none';
+                buzzerBtn.style.display = '';
+            } else {
+                waitingDiv.style.display = '';
+                buzzerBtn.style.display = 'none';
+            }
+        });
+        buzzerBtn.onclick = function() {
+            if (!hasBuzzed) {
+                socket.emit('buzz');
+                hasBuzzed = true;
+                buzzerBtn.style.display = 'none';
+                buzzedDiv.style.display = '';
+            }
+        };
+    </script>
+</body>
+</html>
